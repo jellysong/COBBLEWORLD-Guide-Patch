@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COBBLESVERSE WORLD · 가이드 & 패치노트</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --surface: rgba(255, 255, 255, 0.96);
+      --surface-pill: #eef6ff;
+      --border: #d9e7f5;
+      --border-strong: #b9d4f0;
+      --text: #223044;
+      --muted: #5d708a;
+      --ball-red: #ff595e;
+      --sky: #38bdf8;
+      --sky-dark: #0284c7;
+      --gold: #ffb703;
+      --mint: #10b981;
+      --danger: #ef4444;
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 14px 34px rgba(18, 38, 66, 0.22), inset 0 2px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 17px; }
+
+    body {
+      margin: 0;
+      font-family: "Gowun Dodum", "Jua", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1.72;
+      min-height: 100vh;
+      background-color: #8cc9f8;
+      /* 배경 이미지가 선명하게 드러나도록 하얀 오버레이 투명도를 대폭 낮춤 */
+      background-image:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.22) 60%, rgba(255, 252, 240, 0.28) 100%),
+        url("./웹사이트 배경 코블월드.jpg");
+      background-size: cover;
+      background-position: center top;
+      background-attachment: fixed;
+    }
+
+    /* 상단 네비게이션 */
+    header {
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+      max-width: 1240px;
+      margin: 12px auto 0;
+      padding: 0 16px;
+    }
+
+    .header-inner {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 2.5px solid #ffffff;
+      box-shadow: var(--shadow-soft);
+      border-radius: var(--radius-pill);
+      padding: 9px 16px 9px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-logo-wrap {
+      height: 44px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: #141923;
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(245, 158, 11, 0.28);
+    }
+
+    .brand-logo-wrap img {
+      height: 100%;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .brand-title {
+      font-size: 1.1rem;
+    }
+
+    .brand-badge {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #ffe599, #ffd166);
+      color: #5c3a00;
+      border: 1.5px solid #f7b500;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 2px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text);
+      padding: 9px 17px;
+      border-radius: var(--radius-pill);
+      font-size: 0.94rem;
+      font-weight: 700;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+      box-shadow: 0 3px 0 #dcebfa;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      border-color: var(--sky);
+      background: #f5fbff;
+    }
+
+    button:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 #dcebfa;
+    }
+
+    button.active {
+      background: linear-gradient(135deg, var(--ball-red), #ff7b54);
+      border-color: #ff8a8e;
+      color: #ffffff;
+      box-shadow: 0 4px 0 #c9383d, 0 8px 16px rgba(255, 89, 94, 0.28);
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, var(--sky), var(--sky-dark));
+      border-color: #7dd3fc;
+      color: #ffffff;
+      box-shadow: 0 4px 0 #0369a1;
+    }
+
+    button.danger {
+      background: #fff1f2;
+      border-color: #fecdd3;
+      color: var(--danger);
+      box-shadow: 0 3px 0 #ffe4e6;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 16px 90px;
+    }
+
+    /* 상단 서버 정보 히어로 배너 */
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 248, 231, 0.95));
+      backdrop-filter: blur(12px);
+      border: 2.5px solid #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero-banner { grid-template-columns: 1fr; }
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-logo-box {
+      background: #141923;
+      border-radius: var(--radius-lg);
+      padding: 8px 14px;
+      border: 2.5px solid var(--gold);
+      box-shadow: 0 6px 0 #e5a93c, 0 10px 20px rgba(0, 0, 0, 0.16);
+      max-width: 240px;
+    }
+
+    .hero-logo-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+
+    .hero-copy h1 {
+      margin: 0 0 6px;
+      font-size: 1.42rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1.5px solid #a7f3d0;
+      font-family: "Gowun Dodum", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: var(--radius-pill);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    }
+
+    .hero-desc {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .countdown-box {
+      background: linear-gradient(135deg, #eff6ff, #fef9c3);
+      border: 2px solid #bfdbfe;
+      border-radius: var(--radius-lg);
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .countdown-label {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+
+    .countdown-timer {
+      font-family: "Fredoka", "Gowun Dodum", monospace;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #b45309;
+      background: #ffffff;
+      padding: 4px 13px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid #fde047;
+    }
+
+    .hero-btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ip-chip {
+      flex: 1 1 200px;
+      background: #ffffff;
+      border: 2px dashed var(--sky);
+      border-radius: var(--radius-pill);
+      padding: 7px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .ip-chip code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--sky-dark);
+      font-weight: 800;
+    }
+
+    .copy-mini {
+      padding: 5px 11px;
+      font-size: 0.82rem;
+      box-shadow: 0 2px 0 #bae6fd;
+    }
+
+    .discord-link {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 17px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: #ffffff;
+      font-size: 0.94rem;
+      border: 2px solid #a5b4fc;
+      box-shadow: 0 4px 0 #3730a3;
+      transition: transform 0.14s ease;
+    }
+
+    .discord-link:hover {
+      transform: translateY(-2px);
+    }
+
+    /* 가이드 레이아웃 (사이드바 TOC + 본문) */
+    .guide-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .guide-layout { grid-template-columns: 1fr; }
+    }
+
+    .toc-sidebar {
+      position: sticky;
+      top: 86px;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 2.5px solid #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 18px 14px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    @media (max-width: 920px) {
+      .toc-sidebar { position: static; }
+    }
+
+    .toc-header {
+      font-size: 1.06rem;
+      padding: 0 8px 10px;
+      margin-bottom: 8px;
+      border-bottom: 2px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toc-major { margin-bottom: 8px; }
+
+    .toc-major-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      background: var(--surface-pill);
+      border: 1.5px solid var(--border);
+      box-shadow: none;
+      border-radius: var(--radius-md);
+      padding: 10px 13px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .toc-major-btn:hover {
+      background: #e0f2fe;
+      border-color: var(--sky);
+      transform: none;
+    }
+
+    .toc-major-btn.open {
+      background: #fff7ed;
+      border-color: #fdba74;
+      color: #9a3412;
+    }
+
+    .toc-arrow {
+      font-size: 0.8rem;
+      transition: transform 0.2s ease;
+    }
+
+    .toc-major-btn.open .toc-arrow {
+      transform: rotate(90deg);
+    }
+
+    .toc-sub-list {
+      display: none;
+      padding: 6px 0 4px 10px;
+      margin-top: 2px;
+      border-left: 3px solid #bae6fd;
+      margin-left: 12px;
+    }
+
+    .toc-sub-list.open { display: block; }
+
+    .toc-sub-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 7px 10px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .toc-sub-item:hover {
+      background: #f0f9ff;
+      color: var(--sky-dark);
+      transform: none;
+    }
+
+    .toc-sub-item.active {
+      background: #e0f2fe;
+      color: var(--sky-dark);
+      font-weight: 800;
+    }
+
+    .toc-empty-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      padding: 4px 10px;
+    }
+
+    /* 검색 & 툴바 */
+    .toolbar {
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      border: 2.5px solid #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 12px 16px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      flex: 1 1 240px;
+      background: #f8fbff;
+      border: 2px solid var(--border);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--sky);
+      background: #ffffff;
+    }
+
+    /* 목록 카드 스타일 (클릭 시 팝업 탭 박스로 열림) */
+    .cards {
+      display: grid;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 2.5px solid #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 22px 26px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .card.clickable-post {
+      cursor: pointer;
+    }
+
+    .card.clickable-post:hover {
+      transform: translateY(-3px);
+      border-color: var(--sky);
+      box-shadow: 0 18px 38px rgba(18, 38, 66, 0.26);
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      padding: 3px 12px;
+      border-radius: var(--radius-pill);
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 800;
+      border: 1px solid #bae6fd;
+    }
+
+    .tag.sub {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.32rem;
+      color: #182538;
+    }
+
+    .card-preview {
+      color: var(--muted);
+      font-size: 0.94rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .card-open-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--sky-dark);
+      background: #f0f9ff;
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid #bae6fd;
+    }
+
+    /* 배경 위에 새로운 탭처럼 열리는 팝업(모달) 박스 */
+    .post-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 25, 42, 0.56);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+      animation: fadeInModal 0.18s ease;
+    }
+
+    .post-modal-backdrop.open {
+      display: flex;
+    }
+
+    @keyframes fadeInModal {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .post-modal-window {
+      width: 100%;
+      max-width: 860px;
+      max-height: 88vh;
+      background: #ffffff;
+      border: 3px solid #ffffff;
+      border-radius: 30px;
+      box-shadow: 0 26px 65px rgba(10, 22, 40, 0.42);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: popWindow 0.22s cubic-bezier(0.2, 0.85, 0.3, 1.15);
+    }
+
+    @keyframes popWindow {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-tab-bar {
+      background: linear-gradient(135deg, #e0f2fe, #fef9c3);
+      padding: 12px 18px;
+      border-bottom: 2px solid #dbeafe;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-tab-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      padding: 6px 15px;
+      border-radius: var(--radius-pill);
+      border: 2px solid #bae6fd;
+      font-family: "Jua", "Gowun Dodum", sans-serif;
+      font-size: 0.96rem;
+      color: #0369a1;
+      max-width: 75%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .modal-close-btn {
+      background: var(--ball-red);
+      border-color: #ff8a8e;
+      color: #ffffff;
+      padding: 7px 15px;
+      font-size: 0.9rem;
+      box-shadow: 0 3px 0 #c9383d;
+    }
+
+    .modal-close-btn:hover {
+      background: #e04348;
+      border-color: #ff8a8e;
+    }
+
+    .modal-scroll-area {
+      padding: 26px 30px 34px;
+      overflow-y: auto;
+      background: #ffffff;
+    }
+
+    @media (max-width: 640px) {
+      .modal-scroll-area { padding: 20px 18px 28px; }
+    }
+
+    .modal-title {
+      font-family: "Jua", "Gowun Dodum", sans-serif;
+      font-size: 1.55rem;
+      margin: 8px 0 16px;
+      color: #152238;
+      line-height: 1.35;
+    }
+
+    /* 디스코드 스타일 마크다운 본문 */
+    .md-body {
+      font-size: 1.02rem;
+      color: #243347;
+      word-break: break-word;
+    }
+
+    .md-body p { margin: 8px 0; }
+    .md-body h1 { font-family: "Jua", sans-serif; font-size: 1.42rem; margin: 16px 0 6px; color: #0f172a; }
+    .md-body h2 { font-family: "Jua", sans-serif; font-size: 1.24rem; margin: 14px 0 6px; color: #0369a1; }
+    .md-body h3 { font-family: "Jua", sans-serif; font-size: 1.1rem; margin: 11px 0 4px; color: #334155; }
+
+    .md-body ul, .md-body ol {
+      margin: 6px 0 12px;
+      padding-left: 24px;
+    }
+
+    .md-body li { margin: 5px 0; }
+
+    .md-body blockquote {
+      margin: 12px 0;
+      padding: 12px 16px;
+      border-left: 4px solid var(--ball-red);
+      background: #fff8f8;
+      border-radius: 0 14px 14px 0;
+      color: #374151;
+    }
+
+    .md-body hr {
+      border: none;
+      border-top: 2px dashed var(--border-strong);
+      margin: 16px 0;
+    }
+
+    .md-body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: #eef6ff;
+      color: #0369a1;
+      padding: 2px 7px;
+      border-radius: 7px;
+      font-size: 0.9em;
+      font-weight: 700;
+    }
+
+    .md-body a {
+      color: var(--sky-dark);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .card-img {
+      margin-top: 16px;
+      max-width: 100%;
+      max-height: 500px;
+      border-radius: var(--radius-lg);
+      border: 2px solid #e2e8f0;
+      box-shadow: 0 8px 20px rgba(34, 68, 108, 0.14);
+      display: block;
+    }
+
+    .card-actions {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+    }
+
+    /* 관리자 패널 */
+    .admin-panel {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 2.5px solid #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 22px;
+    }
+
+    .form-grid { display: grid; gap: 12px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 640px) { .form-row { grid-template-columns: 1fr; } }
+
+    input, select, textarea {
+      width: 100%;
+      font-family: inherit;
+      background: #f8fbff;
+      border: 2px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--sky);
+      background: #ffffff;
+    }
+
+    textarea {
+      min-height: 175px;
+      resize: vertical;
+      line-height: 1.65;
+    }
+
+    .md-hint {
+      font-size: 0.86rem;
+      color: var(--muted);
+      background: #f0f9ff;
+      border: 1.5px solid #bae6fd;
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+    }
+
+    .status-text {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 40px 20px;
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-xl);
+      font-weight: 700;
+    }
+
+    .brand-title, .hero-copy h1, .card h3, .toc-header, .nav-tabs button, .discord-link {
+      font-family: "Jua", "Gowun Dodum", sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">
+        <span class="brand-logo-wrap">
+          <img src="./로고 기본.png" alt="COBBLESVERSE WORLD 로고" />
+        </span>
+        <span class="brand-title">가이드 &amp; 패치노트</span>
+        <span class="brand-badge">24H SERVER</span>
+      </a>
+      <nav class="nav-tabs">
+        <button id="tab-guide" class="active" data-type="guide">초보자 가이드</button>
+        <button id="tab-patch" data-type="patch">패치노트</button>
+        <button id="tab-admin" data-type="admin">관리자</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- 상단 서버 정보 배너 -->
+    <section class="hero-banner" aria-label="서버 정보 배너">
+      <div class="hero-top">
+        <div class="hero-logo-box">
+          <img src="./로고 기본.png" alt="COBBLESVERSE WORLD 타이틀 로고" />
+        </div>
+        <div class="hero-copy">
+          <h1>
+            COBBLESVERSE WORLD
+            <span class="status-pill"><span class="status-dot"></span>24시간 운영 중</span>
+          </h1>
+          <p class="hero-desc" id="hero-desc-text">
+            성도 지방 리그 오픈 준비 중! 새 파티 규칙과 최신 밸런스·패치노트를 한눈에 확인하세요.
+          </p>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <div class="countdown-box">
+          <span class="countdown-label" id="countdown-title">⚡ 성도 지방 리그 오픈까지</span>
+          <span class="countdown-timer" id="countdown-timer">계산 중...</span>
+        </div>
+        <div class="hero-btn-row">
+          <div class="ip-chip">
+            <span>IP:</span>
+            <code id="server-ip-text">jellycbworld.apexmc.co</code>
+            <button type="button" class="copy-mini" id="btn-copy-ip">복사</button>
+          </div>
+          <a class="discord-link" href="https://discord.gg/TqKzk6AXjF" target="_blank" rel="noopener noreferrer">
+            💬 디스코드 바로가기
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 일반 열람 영역 -->
+    <section id="view-feed">
+      <div class="toolbar">
+        <input id="search-input" class="search-box" type="text" placeholder="🔍 제목, 목차, 내용 검색..." />
+        <span id="feed-count" class="status-text"></span>
+      </div>
+
+      <div id="feed-layout-wrapper">
+        <div class="guide-layout" id="guide-layout">
+          <aside class="toc-sidebar" aria-label="가이드 목차">
+            <div class="toc-header">
+              <span>📚 가이드 목차</span>
+              <span class="status-text" style="font-size:0.78rem;">큰목차 → 소목차</span>
+            </div>
+            <div id="toc-tree"></div>
+          </aside>
+
+          <div id="feed-list" class="cards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 관리자 영역 -->
+    <section id="view-admin" style="display: none;">
+      <div id="auth-box" class="admin-panel">
+        <h3 style="margin-top: 0;">🔐 관리자 로그인</h3>
+        <div class="form-row" style="margin-bottom: 12px;">
+          <input id="admin-email" type="email" placeholder="관리자 이메일" />
+          <input id="admin-password" type="password" placeholder="비밀번호" />
+        </div>
+        <button id="btn-login" class="primary">로그인</button>
+        <span id="auth-msg" class="status-text" style="margin-left: 10px;"></span>
+      </div>
+
+      <div id="editor-box" style="display: none;">
+        <div class="admin-panel" id="banner-admin-panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+            <h3 style="margin: 0;">📣 상단 서버 배너 실시간 설정</h3>
+            <span class="status-text">저장 즉시 모든 접속자에게 반영돼요!</span>
+          </div>
+          <div class="form-grid">
+            <div class="form-row">
+              <input id="banner-countdown-title" type="text" placeholder="카운트다운 라벨 (예: ⚡ 성도 지방 리그 오픈까지)" />
+              <input id="banner-open-iso" type="text" placeholder="리그 오픈 일시 (예: 2026-12-07T00:00:00+09:00)" />
+            </div>
+            <input id="banner-desc-input" type="text" placeholder="배너 안내 문구" />
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+              <button type="button" id="btn-save-banner" class="primary">배너 설정 저장</button>
+              <span id="banner-save-msg" class="status-text"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-panel" id="toc-admin-panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+            <h3 style="margin: 0;">📚 가이드 큰 목차 실시간 수정</h3>
+            <span class="status-text">한 줄에 큰 목차 하나씩 입력하세요!</span>
+          </div>
+          <div class="form-grid">
+            <textarea id="toc-majors-input" style="min-height: 115px;" placeholder="1. 서버 시작 & 기본 규칙&#10;2. 성도 리그 & 배틀 가이드&#10;3. 육성 · 포획 · 편의 기능&#10;4. 자주 묻는 질문 (FAQ)"></textarea>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+              <button type="button" id="btn-save-toc" class="primary">큰 목차 저장</button>
+              <span id="toc-save-msg" class="status-text"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px;">
+            <h3 id="editor-title" style="margin: 0;">✏️ 새 글 작성</h3>
+            <div>
+              <span id="logged-in-email" class="status-text" style="margin-right: 10px;"></span>
+              <button id="btn-logout">로그아웃</button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-row">
+              <select id="post-category">
+                <option value="guide">초보자 가이드</option>
+                <option value="patch">패치노트</option>
+              </select>
+              <input id="post-tag" type="text" placeholder="말머리/버전 태그 (예: v1.3, 이벤트, 공지)" />
+            </div>
+
+            <div class="form-row">
+              <input id="post-major" type="text" list="major-suggestions" placeholder="큰 목차 (가이드용, 예: 1. 서버 시작 & 기본 규칙)" />
+              <input id="post-minor" type="text" placeholder="작은 목차 (가이드용, 예: 성도 파티 제한)" />
+            </div>
+            <datalist id="major-suggestions">
+              <option value="1. 서버 시작 & 기본 규칙"></option>
+              <option value="2. 성도 리그 & 배틀 가이드"></option>
+              <option value="3. 육성 · 포획 · 편의 기능"></option>
+              <option value="4. 자주 묻는 질문 (FAQ)"></option>
+            </datalist>
+
+            <input id="post-title" type="text" placeholder="제목" />
+            <input id="post-image" type="url" placeholder="이미지 URL (선택 - 예: https://i.imgur.com/... 또는 ./images/guide.png)" />
+            <textarea id="post-content" placeholder="디스코드처럼 편하게 적어주세요!&#10;**굵게**, *기울임*, ~~취소선~~, `코드`, - 글머리, > 인용구, # 큰제목, ## 중간제목 지원"></textarea>
+
+            <div class="md-hint">
+              💡 <strong>디스코드 서식 지원:</strong> <code>**굵게**</code> · <code>*기울임*</code> · <code>~~취소선~~</code> · <code>`코드`</code> · 줄 첫머리 <code>- </code> 목록 · <code>&gt; </code> 인용구 · <code>## </code> 소제목 · <code>---</code> 구분선
+            </div>
+
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+              <button id="btn-save" class="primary">저장하기</button>
+              <button id="btn-cancel-edit" style="display: none;">수정 취소</button>
+              <span id="save-msg" class="status-text"></span>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom: 12px;">📋 전체 글 관리 (수정 / 삭제)</h3>
+        <div id="admin-post-list" class="cards"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 글 상세 팝업 탭 박스 (모달) -->
+  <div class="post-modal-backdrop" id="post-modal" role="dialog" aria-modal="true" aria-labelledby="modal-post-title">
+    <div class="post-modal-window">
+      <div class="modal-tab-bar">
+        <div class="modal-tab-pill">
+          <span>📄</span>
+          <span id="modal-tab-label">문서 보기</span>
+        </div>
+        <button type="button" class="modal-close-btn" id="btn-close-modal">✕ 닫기</button>
+      </div>
+      <div class="modal-scroll-area">
+        <div class="card-meta" id="modal-post-meta"></div>
+        <h2 class="modal-title" id="modal-post-title"></h2>
+        <div class="md-body" id="modal-post-body"></div>
+        <div id="modal-post-media"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      doc,
+      setDoc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+    const SERVER_IP = "jellycbworld.apexmc.co";
+    let LEAGUE_OPEN_ISO = "2026-12-07T00:00:00+09:00";
+    let bannerDescText = "성도 지방 리그 오픈 준비 중! 새 파티 규칙과 최신 밸런스·패치노트를 한눈에 확인하세요.";
+    let bannerCountdownTitle = "⚡ 성도 지방 리그 오픈까지";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBH6VTiHHLQTmpwh4bUwd9lGxIFlE8U-AI",
+      authDomain: "cobbleworld-guide-patch.firebaseapp.com",
+      projectId: "cobbleworld-guide-patch",
+      storageBucket: "cobbleworld-guide-patch.firebasestorage.app",
+      messagingSenderId: "333418479238",
+      appId: "1:333418479238:web:2def5e335dbe93d1695b07"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const postsCol = collection(db, "posts");
+    const q = query(postsCol, orderBy("createdAt", "desc"));
+
+    let allPosts = [];
+    let currentTab = "guide";
+    let editingId = null;
+    let activeMinorKey = null;
+    const expandedMajors = new Set(["1. 서버 시작 & 기본 규칙", "2. 성도 리그 & 배틀 가이드"]);
+
+    const tabButtons = document.querySelectorAll(".nav-tabs button");
+    const viewFeed = document.getElementById("view-feed");
+    const viewAdmin = document.getElementById("view-admin");
+    const guideLayout = document.getElementById("guide-layout");
+    const tocSidebar = document.querySelector(".toc-sidebar");
+    const tocTree = document.getElementById("toc-tree");
+    const feedList = document.getElementById("feed-list");
+    const feedCount = document.getElementById("feed-count");
+    const searchInput = document.getElementById("search-input");
+
+    const postModal = document.getElementById("post-modal");
+    const modalTabLabel = document.getElementById("modal-tab-label");
+    const modalPostMeta = document.getElementById("modal-post-meta");
+    const modalPostTitle = document.getElementById("modal-post-title");
+    const modalPostBody = document.getElementById("modal-post-body");
+    const modalPostMedia = document.getElementById("modal-post-media");
+    const btnCloseModal = document.getElementById("btn-close-modal");
+
+    const authBox = document.getElementById("auth-box");
+    const editorBox = document.getElementById("editor-box");
+    const adminEmail = document.getElementById("admin-email");
+    const adminPassword = document.getElementById("admin-password");
+    const btnLogin = document.getElementById("btn-login");
+    const btnLogout = document.getElementById("btn-logout");
+    const authMsg = document.getElementById("auth-msg");
+    const loggedInEmail = document.getElementById("logged-in-email");
+
+    const editorTitle = document.getElementById("editor-title");
+    const postCategory = document.getElementById("post-category");
+    const postTag = document.getElementById("post-tag");
+    const postMajor = document.getElementById("post-major");
+    const postMinor = document.getElementById("post-minor");
+    const postTitle = document.getElementById("post-title");
+    const postImage = document.getElementById("post-image");
+    const postContent = document.getElementById("post-content");
+    const btnSave = document.getElementById("btn-save");
+    const btnCancelEdit = document.getElementById("btn-cancel-edit");
+    const saveMsg = document.getElementById("save-msg");
+    const adminPostList = document.getElementById("admin-post-list");
+
+    document.getElementById("server-ip-text").textContent = SERVER_IP;
+    document.getElementById("btn-copy-ip").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(SERVER_IP);
+        const btn = document.getElementById("btn-copy-ip");
+        const prev = btn.textContent;
+        btn.textContent = "복사됨!";
+        setTimeout(() => (btn.textContent = prev), 1400);
+      } catch {
+        alert("서버 IP: " + SERVER_IP);
+      }
+    });
+
+    function updateCountdown() {
+      const el = document.getElementById("countdown-timer");
+      const target = new Date(LEAGUE_OPEN_ISO).getTime();
+      const diff = target - Date.now();
+      if (diff <= 0) {
+        el.textContent = "성도 지방 리그 OPEN! 🎉";
+        return;
+      }
+      const totalSec = Math.floor(diff / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      el.textContent = `${days}일 ${String(hours).padStart(2, "0")}시간 ${String(mins).padStart(2, "0")}분 ${String(secs).padStart(2, "0")}초`;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderInlineDiscord(text) {
+      let s = escapeHtml(text);
+      s = s.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+      s = s.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+      s = s.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
+      s = s.replace(/~~([^~\n]+)~~/g, "<del>$1</del>");
+      s = s.replace(
+        /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+        '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
+      );
+      return s;
+    }
+
+    function renderDiscordMarkdown(raw = "") {
+      const lines = String(raw).replace(/\r\n/g, "\n").split("\n");
+      let html = "";
+      let inUl = false;
+      let inQuote = false;
+
+      const closeLists = () => {
+        if (inUl) {
+          html += "</ul>";
+          inUl = false;
+        }
+      };
+      const closeQuote = () => {
+        if (inQuote) {
+          html += "</blockquote>";
+          inQuote = false;
+        }
+      };
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+
+        if (/^---+$/.test(trimmed)) {
+          closeLists();
+          closeQuote();
+          html += "<hr />";
+          continue;
+        }
+
+        if (/^###\s+/.test(trimmed)) {
+          closeLists();
+          closeQuote();
+          html += `<h3>${renderInlineDiscord(trimmed.replace(/^###\s+/, ""))}</h3>`;
+          continue;
+        }
+
+        if (/^##\s+/.test(trimmed)) {
+          closeLists();
+          closeQuote();
+          html += `<h2>${renderInlineDiscord(trimmed.replace(/^##\s+/, ""))}</h2>`;
+          continue;
+        }
+
+        if (/^#\s+/.test(trimmed)) {
+          closeLists();
+          closeQuote();
+          html += `<h1>${renderInlineDiscord(trimmed.replace(/^#\s+/, ""))}</h1>`;
+          continue;
+        }
+
+        if (/^>\s?/.test(trimmed)) {
+          closeLists();
+          if (!inQuote) {
+            html += "<blockquote>";
+            inQuote = true;
+          }
+          html += `<p>${renderInlineDiscord(trimmed.replace(/^>\s?/, ""))}</p>`;
+          continue;
+        } else {
+          closeQuote();
+        }
+
+        if (/^[-*]\s+/.test(trimmed)) {
+          if (!inUl) {
+            html += "<ul>";
+            inUl = true;
+          }
+          html += `<li>${renderInlineDiscord(trimmed.replace(/^[-*]\s+/, ""))}</li>`;
+          continue;
+        } else {
+          closeLists();
+        }
+
+        if (trimmed === "") {
+          html += '<div style="height:8px;"></div>';
+        } else {
+          html += `<p>${renderInlineDiscord(line)}</p>`;
+        }
+      }
+
+      closeLists();
+      closeQuote();
+      return html;
+    }
+
+    function formatDate(ts) {
+      if (!ts || !ts.toDate) return "방금 전";
+      const d = ts.toDate();
+      return d.toLocaleString("ko-KR", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    // 배경 위 팝업 탭 열기 / 닫기
+    function openPostModal(post) {
+      if (!post) return;
+      const catName = post.category === "patch" ? "패치노트" : "초보자 가이드";
+      modalTabLabel.textContent = `${catName} · ${post.minorSection || post.title}`;
+      modalPostMeta.innerHTML = `
+        ${post.majorSection ? `<span class="tag">${escapeHtml(post.majorSection)}</span>` : ""}
+        ${post.minorSection ? `<span class="tag sub">${escapeHtml(post.minorSection)}</span>` : ""}
+        ${post.tag ? `<span class="tag">${escapeHtml(post.tag)}</span>` : ""}
+        <span>${formatDate(post.createdAt)}</span>
+      `;
+      modalPostTitle.textContent = post.title || "";
+      modalPostBody.innerHTML = renderDiscordMarkdown(post.content || "");
+      modalPostMedia.innerHTML = post.imageUrl
+        ? `<img class="card-img" src="${escapeHtml(post.imageUrl)}" alt="${escapeHtml(post.title)}" />`
+        : "";
+      postModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closePostModal() {
+      postModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    btnCloseModal.addEventListener("click", closePostModal);
+    postModal.addEventListener("click", (e) => {
+      if (e.target === postModal) closePostModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && postModal.classList.contains("open")) {
+        closePostModal();
+      }
+    });
+
+    let defaultMajors = [
+      "1. 서버 시작 & 기본 규칙",
+      "2. 성도 리그 & 배틀 가이드",
+      "3. 육성 · 포획 · 편의 기능",
+      "4. 자주 묻는 질문 (FAQ)"
+    ];
+
+    function refreshMajorDatalist() {
+      const dl = document.getElementById("major-suggestions");
+      if (!dl) return;
+      dl.innerHTML = defaultMajors.map((m) => `<option value="${escapeHtml(m)}"></option>`).join("");
+    }
+    refreshMajorDatalist();
+
+    function buildToc(guidePosts) {
+      const map = new Map();
+      defaultMajors.forEach((m) => map.set(m, []));
+
+      guidePosts.forEach((p) => {
+        const major = (p.majorSection || "").trim() || "기타 가이드";
+        const minor = (p.minorSection || "").trim() || p.title || "세부 항목";
+        if (!map.has(major)) map.set(major, []);
+        map.get(major).push({
+          id: p.id,
+          minor,
+          key: `${major}::${p.id}`
+        });
+      });
+
+      tocTree.innerHTML = Array.from(map.entries())
+        .map(([major, items]) => {
+          const isOpen = expandedMajors.has(major);
+          const subHtml =
+            items.length === 0
+              ? `<div class="toc-empty-sub">등록된 소목차 없음</div>`
+              : items
+                  .map(
+                    (it) => `
+                  <button type="button" class="toc-sub-item ${activeMinorKey === it.key ? "active" : ""}" data-open-id="${escapeHtml(it.id)}" data-key="${escapeHtml(it.key)}">
+                    └ ${escapeHtml(it.minor)}
+                  </button>
+                `
+                  )
+                  .join("");
+
+          return `
+            <div class="toc-major">
+              <button type="button" class="toc-major-btn ${isOpen ? "open" : ""}" data-major="${escapeHtml(major)}">
+                <span>${escapeHtml(major)}</span>
+                <span class="toc-arrow">▶</span>
+              </button>
+              <div class="toc-sub-list ${isOpen ? "open" : ""}">
+                ${subHtml}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      tocTree.querySelectorAll(".toc-major-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const m = btn.dataset.major;
+          if (expandedMajors.has(m)) expandedMajors.delete(m);
+          else expandedMajors.add(m);
+          buildToc(guidePosts);
+        });
+      });
+
+      tocTree.querySelectorAll(".toc-sub-item").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeMinorKey = btn.dataset.key;
+          buildToc(guidePosts);
+          const target = allPosts.find((p) => p.id === btn.dataset.openId);
+          if (target) openPostModal(target);
+        });
+      });
+    }
+
+    function stripMarkdownPreview(raw = "") {
+      return String(raw)
+        .replace(/[#>*`~_-]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function renderFeed() {
+      const keyword = searchInput.value.trim().toLowerCase();
+      const categoryPosts = allPosts.filter((p) => p.category === currentTab);
+
+      if (currentTab === "guide") {
+        tocSidebar.style.display = "block";
+        guideLayout.classList.add("guide-layout");
+        buildToc(categoryPosts);
+      } else {
+        tocSidebar.style.display = "none";
+        guideLayout.classList.remove("guide-layout");
+      }
+
+      const filtered = categoryPosts.filter((p) => {
+        if (!keyword) return true;
+        return (
+          (p.title || "").toLowerCase().includes(keyword) ||
+          (p.content || "").toLowerCase().includes(keyword) ||
+          (p.tag || "").toLowerCase().includes(keyword) ||
+          (p.majorSection || "").toLowerCase().includes(keyword) ||
+          (p.minorSection || "").toLowerCase().includes(keyword)
+        );
+      });
+
+      feedCount.textContent = `총 ${filtered.length}개`;
+
+      if (filtered.length === 0) {
+        feedList.innerHTML = `<div class="empty">아직 등록된 글이 없습니다. ✨</div>`;
+        return;
+      }
+
+      feedList.innerHTML = filtered
+        .map(
+          (p) => `
+          <article class="card clickable-post" data-open-id="${escapeHtml(p.id)}">
+            <div class="card-meta">
+              ${p.majorSection ? `<span class="tag">${escapeHtml(p.majorSection)}</span>` : ""}
+              ${p.minorSection ? `<span class="tag sub">${escapeHtml(p.minorSection)}</span>` : ""}
+              ${p.tag ? `<span class="tag">${escapeHtml(p.tag)}</span>` : ""}
+              <span>${formatDate(p.createdAt)}</span>
+            </div>
+            <h3>${escapeHtml(p.title)}</h3>
+            <div class="card-preview">${escapeHtml(stripMarkdownPreview(p.content))}</div>
+            <span class="card-open-hint">📖 클릭해서 새 창으로 자세히 읽기</span>
+          </article>
+        `
+        )
+        .join("");
+
+      feedList.querySelectorAll("[data-open-id]").forEach((card) => {
+        card.addEventListener("click", () => {
+          const target = allPosts.find((p) => p.id === card.dataset.openId);
+          if (target) openPostModal(target);
+        });
+      });
+    }
+
+    function renderAdminList() {
+      if (allPosts.length === 0) {
+        adminPostList.innerHTML = `<div class="empty">등록된 글이 없습니다.</div>`;
+        return;
+      }
+
+      adminPostList.innerHTML = allPosts
+        .map((p) => {
+          const catLabel = p.category === "patch" ? "패치노트" : "초보자 가이드";
+          return `
+            <article class="card">
+              <div class="card-meta">
+                <span class="tag">${catLabel}</span>
+                ${p.majorSection ? `<span class="tag">${escapeHtml(p.majorSection)}</span>` : ""}
+                ${p.minorSection ? `<span class="tag sub">${escapeHtml(p.minorSection)}</span>` : ""}
+                ${p.tag ? `<span class="tag">${escapeHtml(p.tag)}</span>` : ""}
+                <span>${formatDate(p.createdAt)}</span>
+              </div>
+              <h3>${escapeHtml(p.title)}</h3>
+              <div class="card-actions">
+                <button type="button" data-edit="${p.id}">수정</button>
+                <button type="button" class="danger" data-del="${p.id}">삭제</button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      adminPostList.querySelectorAll("[data-edit]").forEach((btn) => {
+        btn.addEventListener("click", () => startEdit(btn.dataset.edit));
+      });
+
+      adminPostList.querySelectorAll("[data-del]").forEach((btn) => {
+        btn.addEventListener("click", () => removePost(btn.dataset.del));
+      });
+    }
+
+    function resetForm() {
+      editingId = null;
+      editorTitle.textContent = "✏️ 새 글 작성";
+      btnCancelEdit.style.display = "none";
+      postTag.value = "";
+      postMajor.value = "";
+      postMinor.value = "";
+      postTitle.value = "";
+      postImage.value = "";
+      postContent.value = "";
+      saveMsg.textContent = "";
+    }
+
+    function startEdit(id) {
+      const target = allPosts.find((p) => p.id === id);
+      if (!target) return;
+      editingId = id;
+      editorTitle.textContent = "🛠️ 글 수정";
+      btnCancelEdit.style.display = "inline-block";
+      postCategory.value = target.category || "guide";
+      postTag.value = target.tag || "";
+      postMajor.value = target.majorSection || "";
+      postMinor.value = target.minorSection || "";
+      postTitle.value = target.title || "";
+      postImage.value = target.imageUrl || "";
+      postContent.value = target.content || "";
+      saveMsg.textContent = "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function removePost(id) {
+      if (!confirm("이 글을 삭제할까요?")) return;
+      await deleteDoc(doc(db, "posts", id));
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const type = btn.dataset.type;
+
+        if (type === "admin") {
+          currentTab = "admin";
+          viewFeed.style.display = "none";
+          viewAdmin.style.display = "block";
+        } else {
+          currentTab = type;
+          viewFeed.style.display = "block";
+          viewAdmin.style.display = "none";
+          renderFeed();
+        }
+      });
+    });
+
+    searchInput.addEventListener("input", renderFeed);
+    btnCancelEdit.addEventListener("click", resetForm);
+
+    btnLogin.addEventListener("click", async () => {
+      authMsg.textContent = "로그인 중...";
+      try {
+        await signInWithEmailAndPassword(auth, adminEmail.value.trim(), adminPassword.value);
+        authMsg.textContent = "";
+      } catch {
+        authMsg.textContent = "로그인 실패: 이메일 또는 비밀번호를 확인해 주세요.";
+      }
+    });
+
+    btnLogout.addEventListener("click", async () => {
+      resetForm();
+      await signOut(auth);
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        authBox.style.display = "none";
+        editorBox.style.display = "block";
+        loggedInEmail.textContent = user.email;
+      } else {
+        authBox.style.display = "block";
+        editorBox.style.display = "none";
+        loggedInEmail.textContent = "";
+      }
+    });
+
+    btnSave.addEventListener("click", async () => {
+      const title = postTitle.value.trim();
+      const content = postContent.value.trim();
+      if (!title || !content) {
+        saveMsg.textContent = "제목과 내용을 입력해 주세요.";
+        return;
+      }
+
+      btnSave.disabled = true;
+      saveMsg.textContent = "저장 중...";
+
+      const payload = {
+        category: postCategory.value,
+        tag: postTag.value.trim(),
+        majorSection: postMajor.value.trim(),
+        minorSection: postMinor.value.trim(),
+        title,
+        imageUrl: postImage.value.trim(),
+        content
+      };
+
+      try {
+        if (editingId) {
+          await updateDoc(doc(db, "posts", editingId), payload);
+          saveMsg.textContent = "수정되었습니다! ✨";
+          resetForm();
+        } else {
+          await addDoc(postsCol, {
+            ...payload,
+            createdAt: serverTimestamp()
+          });
+          saveMsg.textContent = "등록되었습니다! 🎉";
+          resetForm();
+        }
+      } catch {
+        saveMsg.textContent = "저장 실패: 로그인 상태와 Firestore 규칙을 확인해 주세요.";
+      } finally {
+        btnSave.disabled = false;
+      }
+    });
+
+    onSnapshot(q, (snapshot) => {
+      allPosts = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+      if (currentTab === "guide" || currentTab === "patch") {
+        renderFeed();
+      }
+      renderAdminList();
+    });
+
+    const bannerDocRef = doc(db, "settings", "banner");
+    const bannerTitleInput = document.getElementById("banner-countdown-title");
+    const bannerOpenIsoInput = document.getElementById("banner-open-iso");
+    const bannerDescInput = document.getElementById("banner-desc-input");
+    const btnSaveBanner = document.getElementById("btn-save-banner");
+    const bannerSaveMsg = document.getElementById("banner-save-msg");
+    const heroDescEl = document.getElementById("hero-desc-text");
+    const countdownTitleEl = document.getElementById("countdown-title");
+
+    function syncBannerInputs() {
+      bannerTitleInput.value = bannerCountdownTitle;
+      bannerOpenIsoInput.value = LEAGUE_OPEN_ISO;
+      bannerDescInput.value = bannerDescText;
+    }
+    syncBannerInputs();
+
+    onSnapshot(bannerDocRef, (snap) => {
+      if (snap.exists()) {
+        const data = snap.data();
+        if (typeof data.countdownTitle === "string" && data.countdownTitle.trim()) {
+          bannerCountdownTitle = data.countdownTitle.trim();
+          countdownTitleEl.textContent = bannerCountdownTitle;
+        }
+        if (typeof data.leagueOpenIso === "string" && data.leagueOpenIso.trim()) {
+          LEAGUE_OPEN_ISO = data.leagueOpenIso.trim();
+          updateCountdown();
+        }
+        if (typeof data.description === "string" && data.description.trim()) {
+          bannerDescText = data.description.trim();
+          heroDescEl.textContent = bannerDescText;
+        }
+        syncBannerInputs();
+      }
+    });
+
+    btnSaveBanner.addEventListener("click", async () => {
+      const nextTitle = bannerTitleInput.value.trim();
+      const nextIso = bannerOpenIsoInput.value.trim();
+      const nextDesc = bannerDescInput.value.trim();
+      if (!nextTitle || !nextIso || !nextDesc) {
+        bannerSaveMsg.textContent = "카운트다운 라벨, 오픈 일시, 안내 문구를 모두 입력해 주세요.";
+        return;
+      }
+      btnSaveBanner.disabled = true;
+      bannerSaveMsg.textContent = "배너 저장 중...";
+      try {
+        await setDoc(bannerDocRef, {
+          countdownTitle: nextTitle,
+          leagueOpenIso: nextIso,
+          description: nextDesc,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        bannerSaveMsg.textContent = "상단 배너가 실시간 반영되었습니다! ✨";
+      } catch {
+        bannerSaveMsg.textContent = "저장 실패: 로그인 상태와 Firestore 규칙을 확인해 주세요.";
+      } finally {
+        btnSaveBanner.disabled = false;
+      }
+    });
+
+    const tocDocRef = doc(db, "settings", "toc");
+    const tocMajorsInput = document.getElementById("toc-majors-input");
+    const btnSaveToc = document.getElementById("btn-save-toc");
+    const tocSaveMsg = document.getElementById("toc-save-msg");
+
+    function syncTocTextarea() {
+      tocMajorsInput.value = defaultMajors.join("\n");
+    }
+    syncTocTextarea();
+
+    onSnapshot(tocDocRef, (snap) => {
+      if (snap.exists()) {
+        const data = snap.data();
+        if (Array.isArray(data.majors) && data.majors.length > 0) {
+          defaultMajors = data.majors.map((x) => String(x).trim()).filter(Boolean);
+          expandedMajors.clear();
+          defaultMajors.forEach((m) => expandedMajors.add(m));
+          refreshMajorDatalist();
+          syncTocTextarea();
+          if (currentTab === "guide") {
+            renderFeed();
+          }
+        }
+      }
+    });
+
+    btnSaveToc.addEventListener("click", async () => {
+      const lines = tocMajorsInput.value
+        .split(/\r?\n/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      if (lines.length === 0) {
+        tocSaveMsg.textContent = "큰 목차를 한 줄 이상 입력해 주세요.";
+        return;
+      }
+      btnSaveToc.disabled = true;
+      tocSaveMsg.textContent = "큰 목차 저장 중...";
+      try {
+        await setDoc(tocDocRef, {
+          majors: lines,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        tocSaveMsg.textContent = "가이드 큰 목차가 실시간 반영되었습니다! ✨";
+      } catch {
+        tocSaveMsg.textContent = "저장 실패: 로그인 상태와 Firestore 규칙을 확인해 주세요.";
+      } finally {
+        btnSaveToc.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
