@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>코블월드 가이드 & 패치노트</title>
+  <style>
+    :root {
+      --bg: #0f131a;
+      --surface: #171d28;
+      --surface-2: #1f2736;
+      --border: #2c374b;
+      --text: #eef2f7;
+      --muted: #9aa6bc;
+      --accent: #4ea8de;
+      --accent-2: #64dfdf;
+      --danger: #ef5350;
+      --ok: #66bb6a;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(15, 19, 26, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .brand-badge {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(78, 168, 222, 0.16);
+      color: var(--accent-2);
+      border: 1px solid rgba(100, 223, 223, 0.35);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      transition: 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    button.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #091018;
+      font-weight: 700;
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #091018;
+      font-weight: 700;
+    }
+
+    button.danger {
+      background: rgba(239, 83, 80, 0.14);
+      border-color: rgba(239, 83, 80, 0.45);
+      color: #ff8a80;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      flex: 1 1 240px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .cards {
+      display: grid;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--accent-2);
+      font-weight: 600;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+    }
+
+    .card-body {
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #dce3ef;
+      font-size: 0.95rem;
+    }
+
+    .card-img {
+      margin-top: 12px;
+      max-width: 100%;
+      max-height: 420px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .card-actions {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .admin-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    input, select, textarea {
+      width: 100%;
+      font-family: inherit;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .status-text {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 20px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span>코블월드 가이드 & 패치노트</span>
+        <span class="brand-badge">COBBLEVERSE 24H</span>
+      </div>
+      <nav class="nav-tabs">
+        <button id="tab-guide" class="active" data-type="guide">초보자 가이드</button>
+        <button id="tab-patch" data-type="patch">패치노트</button>
+        <button id="tab-admin" data-type="admin">관리자</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 일반 열람 영역 (가이드 / 패치노트) -->
+    <section id="view-feed">
+      <div class="toolbar">
+        <input id="search-input" class="search-box" type="text" placeholder="제목이나 내용 검색..." />
+        <span id="feed-count" class="status-text"></span>
+      </div>
+      <div id="feed-list" class="cards"></div>
+    </section>
+
+    <!-- 관리자 영역 -->
+    <section id="view-admin" style="display: none;">
+      <div id="auth-box" class="admin-panel">
+        <h3 style="margin-top: 0;">관리자 로그인</h3>
+        <div class="form-row" style="margin-bottom: 12px;">
+          <input id="admin-email" type="email" placeholder="관리자 이메일" />
+          <input id="admin-password" type="password" placeholder="비밀번호" />
+        </div>
+        <button id="btn-login" class="primary">로그인</button>
+        <span id="auth-msg" class="status-text" style="margin-left: 10px;"></span>
+      </div>
+
+      <div id="editor-box" style="display: none;">
+        <div class="admin-panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px;">
+            <h3 id="editor-title" style="margin: 0;">새 글 작성</h3>
+            <div>
+              <span id="logged-in-email" class="status-text" style="margin-right: 10px;"></span>
+              <button id="btn-logout">로그아웃</button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-row">
+              <select id="post-category">
+                <option value="guide">초보자 가이드</option>
+                <option value="patch">패치노트</option>
+              </select>
+              <input id="post-tag" type="text" placeholder="말머리/버전 태그 (예: 기본규칙, v1.2, 리그)" />
+            </div>
+            <input id="post-title" type="text" placeholder="제목" />
+            <input id="post-image" type="url" placeholder="이미지 URL (선택 - 예: https://i.imgur.com/... 또는 ./images/a.png)" />
+            <textarea id="post-content" placeholder="내용을 입력하세요..."></textarea>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+              <button id="btn-save" class="primary">저장하기</button>
+              <button id="btn-cancel-edit" style="display: none;">수정 취소</button>
+              <span id="save-msg" class="status-text"></span>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom: 12px;">전체 글 관리 (수정 / 삭제)</h3>
+        <div id="admin-post-list" class="cards"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBH6VTiHHLQTmpwh4bUwd9lGxIFlE8U-AI",
+      authDomain: "cobbleworld-guide-patch.firebaseapp.com",
+      projectId: "cobbleworld-guide-patch",
+      storageBucket: "cobbleworld-guide-patch.firebasestorage.app",
+      messagingSenderId: "333418479238",
+      appId: "1:333418479238:web:2def5e335dbe93d1695b07"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const postsCol = collection(db, "posts");
+    const q = query(postsCol, orderBy("createdAt", "desc"));
+
+    let allPosts = [];
+    let currentTab = "guide";
+    let editingId = null;
+
+    const tabButtons = document.querySelectorAll(".nav-tabs button");
+    const viewFeed = document.getElementById("view-feed");
+    const viewAdmin = document.getElementById("view-admin");
+    const feedList = document.getElementById("feed-list");
+    const feedCount = document.getElementById("feed-count");
+    const searchInput = document.getElementById("search-input");
+
+    const authBox = document.getElementById("auth-box");
+    const editorBox = document.getElementById("editor-box");
+    const adminEmail = document.getElementById("admin-email");
+    const adminPassword = document.getElementById("admin-password");
+    const btnLogin = document.getElementById("btn-login");
+    const btnLogout = document.getElementById("btn-logout");
+    const authMsg = document.getElementById("auth-msg");
+    const loggedInEmail = document.getElementById("logged-in-email");
+
+    const editorTitle = document.getElementById("editor-title");
+    const postCategory = document.getElementById("post-category");
+    const postTag = document.getElementById("post-tag");
+    const postTitle = document.getElementById("post-title");
+    const postImage = document.getElementById("post-image");
+    const postContent = document.getElementById("post-content");
+    const btnSave = document.getElementById("btn-save");
+    const btnCancelEdit = document.getElementById("btn-cancel-edit");
+    const saveMsg = document.getElementById("save-msg");
+    const adminPostList = document.getElementById("admin-post-list");
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatDate(ts) {
+      if (!ts || !ts.toDate) return "방금 전";
+      const d = ts.toDate();
+      return d.toLocaleString("ko-KR", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function renderFeed() {
+      const keyword = searchInput.value.trim().toLowerCase();
+      const filtered = allPosts.filter((p) => {
+        if (p.category !== currentTab) return false;
+        if (!keyword) return true;
+        return (
+          (p.title || "").toLowerCase().includes(keyword) ||
+          (p.content || "").toLowerCase().includes(keyword) ||
+          (p.tag || "").toLowerCase().includes(keyword)
+        );
+      });
+
+      feedCount.textContent = `총 ${filtered.length}개`;
+
+      if (filtered.length === 0) {
+        feedList.innerHTML = `<div class="empty">아직 등록된 글이 없습니다.</div>`;
+        return;
+      }
+
+      feedList.innerHTML = filtered
+        .map(
+          (p) => `
+          <article class="card">
+            <div class="card-meta">
+              ${p.tag ? `<span class="tag">${escapeHtml(p.tag)}</span>` : ""}
+              <span>${formatDate(p.createdAt)}</span>
+            </div>
+            <h3>${escapeHtml(p.title)}</h3>
+            <div class="card-body">${escapeHtml(p.content)}</div>
+            ${p.imageUrl ? `<img class="card-img" src="${escapeHtml(p.imageUrl)}" alt="${escapeHtml(p.title)}" loading="lazy" />` : ""}
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function renderAdminList() {
+      if (allPosts.length === 0) {
+        adminPostList.innerHTML = `<div class="empty">등록된 글이 없습니다.</div>`;
+        return;
+      }
+
+      adminPostList.innerHTML = allPosts
+        .map((p) => {
+          const catLabel = p.category === "patch" ? "패치노트" : "초보자 가이드";
+          return `
+            <article class="card">
+              <div class="card-meta">
+                <span class="tag">${catLabel}</span>
+                ${p.tag ? `<span class="tag">${escapeHtml(p.tag)}</span>` : ""}
+                <span>${formatDate(p.createdAt)}</span>
+              </div>
+              <h3>${escapeHtml(p.title)}</h3>
+              <div class="card-actions">
+                <button data-edit="${p.id}">수정</button>
+                <button class="danger" data-del="${p.id}">삭제</button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      adminPostList.querySelectorAll("[data-edit]").forEach((btn) => {
+        btn.addEventListener("click", () => startEdit(btn.dataset.edit));
+      });
+
+      adminPostList.querySelectorAll("[data-del]").forEach((btn) => {
+        btn.addEventListener("click", () => removePost(btn.dataset.del));
+      });
+    }
+
+    function resetForm() {
+      editingId = null;
+      editorTitle.textContent = "새 글 작성";
+      btnCancelEdit.style.display = "none";
+      postTag.value = "";
+      postTitle.value = "";
+      postImage.value = "";
+      postContent.value = "";
+      saveMsg.textContent = "";
+    }
+
+    function startEdit(id) {
+      const target = allPosts.find((p) => p.id === id);
+      if (!target) return;
+      editingId = id;
+      editorTitle.textContent = "글 수정";
+      btnCancelEdit.style.display = "inline-block";
+      postCategory.value = target.category || "guide";
+      postTag.value = target.tag || "";
+      postTitle.value = target.title || "";
+      postImage.value = target.imageUrl || "";
+      postContent.value = target.content || "";
+      saveMsg.textContent = "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function removePost(id) {
+      if (!confirm("이 글을 삭제할까요?")) return;
+      await deleteDoc(doc(db, "posts", id));
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const type = btn.dataset.type;
+
+        if (type === "admin") {
+          currentTab = "admin";
+          viewFeed.style.display = "none";
+          viewAdmin.style.display = "block";
+        } else {
+          currentTab = type;
+          viewFeed.style.display = "block";
+          viewAdmin.style.display = "none";
+          renderFeed();
+        }
+      });
+    });
+
+    searchInput.addEventListener("input", renderFeed);
+    btnCancelEdit.addEventListener("click", resetForm);
+
+    btnLogin.addEventListener("click", async () => {
+      authMsg.textContent = "로그인 중...";
+      try {
+        await signInWithEmailAndPassword(auth, adminEmail.value.trim(), adminPassword.value);
+        authMsg.textContent = "";
+      } catch (err) {
+        authMsg.textContent = "로그인 실패: 이메일 또는 비밀번호를 확인해 주세요.";
+      }
+    });
+
+    btnLogout.addEventListener("click", async () => {
+      resetForm();
+      await signOut(auth);
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        authBox.style.display = "none";
+        editorBox.style.display = "block";
+        loggedInEmail.textContent = user.email;
+      } else {
+        authBox.style.display = "block";
+        editorBox.style.display = "none";
+        loggedInEmail.textContent = "";
+      }
+    });
+
+    btnSave.addEventListener("click", async () => {
+      const title = postTitle.value.trim();
+      const content = postContent.value.trim();
+      if (!title || !content) {
+        saveMsg.textContent = "제목과 내용을 입력해 주세요.";
+        return;
+      }
+
+      btnSave.disabled = true;
+      saveMsg.textContent = "저장 중...";
+
+      const payload = {
+        category: postCategory.value,
+        tag: postTag.value.trim(),
+        title,
+        imageUrl: postImage.value.trim(),
+        content
+      };
+
+      try {
+        if (editingId) {
+          await updateDoc(doc(db, "posts", editingId), payload);
+          saveMsg.textContent = "수정되었습니다!";
+          resetForm();
+        } else {
+          await addDoc(postsCol, {
+            ...payload,
+            createdAt: serverTimestamp()
+          });
+          saveMsg.textContent = "등록되었습니다!";
+          resetForm();
+        }
+      } catch (e) {
+        saveMsg.textContent = "저장 실패: 로그인 상태와 Firestore 규칙을 확인해 주세요.";
+      } finally {
+        btnSave.disabled = false;
+      }
+    });
+
+    onSnapshot(q, (snapshot) => {
+      allPosts = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+      if (currentTab === "guide" || currentTab === "patch") {
+        renderFeed();
+      }
+      renderAdminList();
+    });
+  </script>
+</body>
+</html>
